@@ -1,6 +1,6 @@
 MIT LICENSE
 
-Copyright (c) 2055-present Ahmed Abdel-Aziz, https://aabdelaziz.dev
+Copyright (c) 2025-present Ahmed Abdel-Aziz, https://aabdelaziz.dev
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
