@@ -4,6 +4,7 @@
 	import type { Direction, Game, Location } from './interfaces';
 	import PauseMenu from './PauseMenu.svelte';
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 
 	let playAreaContainerEl: HTMLDivElement;
 	let playAreaWidth = $state(0);
@@ -157,7 +158,7 @@
 			}
 
 			if (game.state == 'finished') {
-				goto('/');
+				goto(resolve(''));
 				return;
 			}
 		}
@@ -268,8 +269,10 @@
 		<button
 			onclick={() => {
 				game.state = 'paused';
-			}}>Pause</button
+			}}
 		>
+			Pause
+		</button>
 	{/if}
 </div>
 

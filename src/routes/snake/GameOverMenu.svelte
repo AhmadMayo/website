@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import type { Game } from './interfaces';
 
 	interface Props {
@@ -99,7 +100,7 @@
 					ps-4
 					{selectionIndex == 1 ? 'before:opacity-100' : 'before:opacity-0'}
 				"
-				href="/"
+				href={resolve('')}
 				onfocus={() => {
 					selectionIndex = 1;
 				}}
@@ -107,8 +108,8 @@
 					event.preventDefault();
 					selected = 1;
 				}}
-				onanimationend={(event) => {
-					goto(event.currentTarget.href);
+				onanimationend={() => {
+					goto(resolve(''));
 				}}
 			>
 				Main Menu

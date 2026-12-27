@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 
 	interface Props {
 		onResume: () => void;
@@ -118,7 +119,7 @@
           ps-4
           {selectionIndex == 2 ? 'before:opacity-100' : 'before:opacity-0'}
         "
-				href="/"
+				href={resolve('')}
 				onfocus={() => {
 					selectionIndex = 2;
 				}}
@@ -126,8 +127,8 @@
 					event.preventDefault();
 					selected = 2;
 				}}
-				onanimationend={(event) => {
-					goto(event.currentTarget.href);
+				onanimationend={() => {
+					goto(resolve(''));
 				}}
 			>
 				Main Menu

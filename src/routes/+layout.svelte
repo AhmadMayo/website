@@ -11,6 +11,8 @@
 
 	import '../app.css';
 	import type { LayoutProps } from './$types';
+	import { resolve } from '$app/paths';
+	import type { Path } from '$app/types';
 
 	dayjs.extend(duration);
 	dayjs.extend(relativeTime);
@@ -18,10 +20,9 @@
 	if (typeof window != 'undefined') {
 		console.log(`
 	|-----------------------------------------------------|
-	| What are you doing here? Are you checking the code? |
-	| Hmph. Fiiine. Here's the link.                      |
+	| Hello. If you want to check the code, you can find  |
+	| it here.                                            |
 	| https://github.com/AhmadMayo/website                |
-	| And stop looking under people's console's. Pervert. |
 	|-----------------------------------------------------|
 	`);
 	}
@@ -48,11 +49,11 @@
 		}, 100);
 	});
 
-	const allRoutes = [
-		{ label: 'About Me', url: '/about' },
-		{ label: 'My Experience', url: '/experience' },
-		{ label: 'My Skills', url: '/skills' },
-		{ label: 'Remember Snake?', url: '/snake' },
+	const allRoutes: Array<{ label: string; url: Path }> = [
+		{ label: 'About Me', url: 'about' },
+		{ label: 'My Experience', url: 'experience' },
+		{ label: 'My Skills', url: 'skills' },
+		{ label: 'Remember Snake?', url: 'snake' },
 	];
 	const menuRoutes = $derived(
 		allRoutes.filter((route) => route.url != page.url.pathname),
@@ -96,17 +97,17 @@
 		}
 
 		if (event.key == 'a') {
-			goto('/about');
+			goto(resolve('/about'));
 			return;
 		}
 
 		if (event.key == 'e') {
-			goto('/experience');
+			goto(resolve('/experience'));
 			return;
 		}
 
 		if (event.key == 's') {
-			goto('/skills');
+			goto(resolve('/skills'));
 			return;
 		}
 
@@ -196,7 +197,7 @@
 							bg-current
 							[clip-path:polygon(0%_0%,65%_0%,100%_50%,65%_100%,0%_100%)]
 						"
-						aria-label="Left Arrorw"
+						aria-label="Left Arrow"
 						onclick={() => {
 							window.dispatchEvent(
 								new KeyboardEvent('keydown', { key: 'ArrowLeft' }),
@@ -269,14 +270,14 @@
 					label,
 					ariaLabel,
 				}: {
-					href: string;
+					href: Path;
 					label: string;
 					ariaLabel: string;
 				})}
 					<div class="flex items-center gap-2 sm:flex-col lg:gap-4">
 						<a
 							class="button block h-4 w-8 bg-gray-600"
-							{href}
+							href={resolve(href)}
 							aria-label={ariaLabel}
 						></a>
 						<span class="text-xs">{label}</span>
@@ -284,17 +285,17 @@
 				{/snippet}
 
 				{@render internalLinkButton({
-					href: '/about',
+					href: 'about',
 					label: 'A',
 					ariaLabel: 'About',
 				})}
 				{@render internalLinkButton({
-					href: '/experience',
+					href: 'experience',
 					label: 'E',
 					ariaLabel: 'Experience',
 				})}
 				{@render internalLinkButton({
-					href: '/skills',
+					href: 'skills',
 					label: 'S',
 					ariaLabel: 'Skills',
 				})}
@@ -392,7 +393,7 @@
 								ps-4
 								{selectionIndex == index ? 'before:opacity-100' : 'before:opacity-0'}
 							"
-						href={url}
+						href={resolve(url)}
 						onfocus={() => {
 							selectionIndex = index;
 						}}
@@ -401,7 +402,7 @@
 							selected = index;
 						}}
 						onanimationend={() => {
-							goto(url);
+							goto(resolve(url));
 						}}
 					>
 						{label}

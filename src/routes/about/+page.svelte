@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { getContext, type Snippet } from 'svelte';
 
 	const linksMenu = getContext<Snippet>('linksMenu');
@@ -38,14 +39,14 @@
 	Go, PostgreSQL, and Docker. Feel free to explore my
 	<a
 		class="text-secondary-500 underline"
-		href="/experience"
+		href={resolve('experience')}
 	>
 		experience
 	</a>
 	and
 	<a
 		class="text-secondary-500 underline"
-		href="/skills"
+		href={resolve('skills')}
 	>
 		skills
 	</a>.
