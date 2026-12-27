@@ -29,6 +29,8 @@
 
 	const { data, children }: LayoutProps = $props();
 
+	const canonicalURL = $derived(`${page.url.origin}${page.url.pathname}`);
+
 	let themeMode = $state<'light' | 'dark'>(
 		untrack(() => data.initialThemeMode),
 	);
@@ -80,6 +82,13 @@
 
 	setContext('linksMenu', linksMenu);
 </script>
+
+<svelte:head>
+	<link
+		rel="canonical"
+		href={canonicalURL}
+	/>
+</svelte:head>
 
 <svelte:window
 	onkeydown={(event) => {

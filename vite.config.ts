@@ -10,6 +10,9 @@ export default defineConfig({
 		tailwindcss(),
 		enhancedImages(),
 		sveltekit({
+			paths: {
+				origin: 'https://aabdelaziz.dev',
+			},
 			// Consult https://kit.svelte.dev/docs/integrations#preprocessors
 			// for more information about preprocessors
 			preprocess: vitePreprocess(),
